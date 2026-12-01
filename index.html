@@ -193,11 +193,12 @@ window.addEventListener('hashchange',route);route();
  var g=document.getElementById('gate'),inp=document.getElementById('pin'),msg=document.getElementById('pinmsg');
  document.getElementById('glogo').src=document.querySelector('.logolink .logo').src;
  function unlock(){document.body.classList.remove('locked')}
- var ok=false;try{ok=sessionStorage.getItem('kb-ok')=='1'}catch(e){}
+ function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+ var ok=false;try{ok=localStorage.getItem('kb-ok')==today()}catch(e){}
  if(ok){unlock();return}
  function check(){
   if(inp.value.length<4)return;
-  if(inp.value==='2008'){try{sessionStorage.setItem('kb-ok','1')}catch(e){}unlock()}
+  if(inp.value==='2006'){try{localStorage.setItem('kb-ok',today())}catch(e){}unlock()}
   else{msg.textContent='Неверный код. Попробуйте ещё раз';inp.value='';g.classList.remove('bad');void g.offsetWidth;g.classList.add('bad')}
  }
  inp.addEventListener('input',function(){inp.value=inp.value.replace(/\D/g,'').slice(0,4);if(inp.value.length<4)msg.textContent='';check()});
